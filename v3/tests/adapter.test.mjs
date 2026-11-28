@@ -36,3 +36,18 @@ test("schema canonico attuale e varianti non sicure", async () => {
  assert.throws(() => adapt({...d,contatti:{...d.contatti,email:42}}));
  assert.throws(() => adapt({...d,messe:[{giorno:'X',ora:'X',luogo:'X',extra:true}]}));
 });
+
+test("supporta messe senza luogo, avvisi come immagine ed eventi con data", () => {
+ const base = {
+  schema_version: 1,
+  messe: [{giorno: 'Domenica', ora: '10:30'}],
+  avvisi: [{titolo: 'Avviso settimanale', file: 'avvisi/settimana.webp', data: '2026-11-29'}],
+  volantini: [{titolo: 'Festa patronale', file: 'eventi/festa.jpg', data: '2026-12-08'}],
+  contatti: {email: '', telefono: '', instagram: '', facebook: '', whatsapp: ''}
+ };
+ assert.equal(adapt(base).avvisi[0].file, 'avvisi/settimana.webp');
+ assert.equal(adapt(base).volantini[0].data, '2026-12-08');
+ assert.throws(() => adapt({...base, avvisi: [{titolo: 'Vuoto'}]}));
+ assert.throws(() => adapt({...base, avvisi: [{titolo: 'Cattivo', file: '../segreto.png'}]}));
+ assert.throws(() => adapt({...base, volantini: [{titolo: 'Data errata', file: 'eventi/a.png', data: '2026-02-30'}]}));
+});

@@ -102,6 +102,40 @@ export const IconaVoci = (p: Props) => (
   </svg>
 );
 
+export const IconaInstagram = (p: Props) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const IconaFacebook = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
+export const IconaWhatsApp = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M3 20.5 4.3 16A8.5 8.5 0 1 1 8 19.7L3 20.5z" />
+    <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.4.8-.6.4-1.5.5-2.6.1-1.9-.7-4.3-3.1-5-5-.4-1.1-.3-2 .1-2.6z" />
+  </svg>
+);
+
+export const IconaEspandi = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+);
+
+export const IconaDocumento = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+    <path d="M14 3v5h5M8.5 13h7M8.5 17h4.5" />
+  </svg>
+);
+
 /** Stella a otto punte: piccolo ornamento ricorrente, ripreso dalle tavole illustrate. */
 export const Stella = (p: Props) => (
   <svg width={24} height={24} viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable={false} {...p}>

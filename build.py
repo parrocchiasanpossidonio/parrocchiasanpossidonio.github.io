@@ -21,14 +21,20 @@ def validate(data):
     obj(data, {"schema_version", "messe", "avvisi", "volantini", "contatti"}, set(), "radice")
     if type(data["schema_version"]) is not int or data["schema_version"] != 1:
         raise ValueError("schema_version deve essere 1")
-    for section, fields, optional in (("messe", {"giorno", "ora", "luogo"}, set()), ("avvisi", {"titolo", "testo"}, {"data"}), ("volantini", {"titolo", "file"}, set())):
+    for section, fields, optional in (
+        ("messe", {"giorno", "ora"}, {"luogo"}),
+        ("avvisi", {"titolo"}, {"file", "testo", "data"}),
+        ("volantini", {"titolo", "file"}, {"data"}),
+    ):
         if not isinstance(data[section], list):
             raise ValueError(section + ": deve essere una lista")
         for row in data[section]:
             obj(row, fields, optional, section)
             if any(not isinstance(v, str) for v in row.values()):
                 raise ValueError(section + ": i campi devono essere stringhe")
-            if section == "avvisi" and "data" in row:
+            if section == "avvisi" and not ("file" in row or "testo" in row):
+                raise ValueError("avvisi: indicare almeno file o testo")
+            if section in ("avvisi", "volantini") and "data" in row:
                 value = row["data"]
                 if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
                     raise ValueError("Data non valida: usare AAAA-MM-GG")
@@ -36,6 +42,34 @@ def validate(data):
     obj(data["contatti"], set(), {"email", "telefono", "instagram", "facebook", "whatsapp"}, "contatti")
     if any(not isinstance(v, str) for v in data["contatti"].values()):
         raise ValueError("I contatti devono essere stringhe")
+
+
+def resolve_safe_output_file(name, label="volantino"):
+    parts = name.split("/")
+    if (
+        not name
+        or any(
+            not part
+            or part in (".", "..")
+            or part.startswith(".")
+            or "\\" in part
+            or ":" in part
+            or any(ord(c) < 32 or ord(c) == 127 for c in part)
+            for part in parts
+        )
+        or Path(name).suffix.lower() not in (".pdf", ".png", ".jpg", ".jpeg", ".webp")
+    ):
+        raise ValueError("Percorso " + label + " non valido")
+    target = ROOT / "output"
+    if target.is_symlink():
+        raise ValueError("Directory output non valida")
+    for part in parts:
+        target = target / part
+        if target.is_symlink():
+            raise ValueError("Link simbolico non consentito")
+    if not target.is_file():
+        raise ValueError(label.capitalize() + " inesistente")
+    return target
 
 def main():
     p = argparse.ArgumentParser()
@@ -60,28 +94,23 @@ def main():
     if data["messe"]:
         rows = []
         for m in data["messe"]:
-            rows.append('<div class="mass-row"><span class="mass-day">' + html.escape(m["giorno"]) + '</span><span class="mass-time">' + html.escape(m["ora"]) + '</span><span class="mass-place">' + html.escape(m["luogo"]) + '</span></div>')
+            luogo_html = '<span class="mass-place">' + html.escape(m["luogo"]) + '</span>' if m.get("luogo") else ""
+            rows.append('<div class="mass-row"><span class="mass-day">' + html.escape(m["giorno"]) + '</span><span class="mass-time">' + html.escape(m["ora"]) + '</span>' + luogo_html + '</div>')
         text = text.replace('<p class="empty-state">Orari in attesa di conferma.</p>', "".join(rows))
     if data["avvisi"]:
         rows = []
         for n in data["avvisi"]:
-            rows.append('<article class="notice"><div class="notice-date">' + html.escape(n.get("data", "")) + '</div><h3>' + html.escape(n["titolo"]) + '</h3><div class="notice-text" style="white-space: pre-wrap">' + html.escape(n["testo"]) + '</div></article>')
+            img_html = ""
+            if "file" in n:
+                target = resolve_safe_output_file(n["file"], "avviso")
+                href = quote(os.path.relpath(target, a.output.parent), safe="/")
+                img_html = '<a class="document-link" href="' + html.escape(href, quote=True) + '">' + html.escape(n["titolo"]) + '</a>'
+            testo_html = '<div class="notice-text" style="white-space: pre-wrap">' + html.escape(n["testo"]) + '</div>' if n.get("testo") else ""
+            rows.append('<article class="notice"><div class="notice-date">' + html.escape(n.get("data", "")) + '</div><h3>' + html.escape(n["titolo"]) + '</h3>' + img_html + testo_html + '</article>')
         text = text.replace('<p class="empty-state">Il prossimo avviso troverà posto qui.</p>', "".join(rows))
     flyers = []
     for f in data["volantini"]:
-        name = f["file"]
-        parts = name.split("/")
-        if not name or any(not part or part in (".", "..") or part.startswith(".") or "\\" in part or ":" in part or any(ord(c) < 32 or ord(c) == 127 for c in part) for part in parts) or Path(name).suffix.lower() not in (".pdf", ".png", ".jpg", ".jpeg", ".webp"):
-            raise ValueError("Percorso volantino non valido")
-        target = ROOT / "output"
-        if target.is_symlink():
-            raise ValueError("Directory output non valida")
-        for part in parts:
-            target = target / part
-            if target.is_symlink():
-                raise ValueError("Link simbolico non consentito")
-        if not target.is_file():
-            raise ValueError("Volantino inesistente")
+        target = resolve_safe_output_file(f["file"], "volantino")
         href = quote(os.path.relpath(target, a.output.parent), safe="/")
         flyers.append('<a class="document-link" href="' + html.escape(href, quote=True) + '">' + html.escape(f["titolo"]) + '</a>')
     if flyers:

@@ -29,12 +29,15 @@ class PackagePagesTest(unittest.TestCase):
     def test_exports_only_referenced_files_with_exact_bytes(self):
         (self.output / 'docs').mkdir()
         (self.output / 'docs/festa.pdf').write_bytes(b'%PDF-fake')
+        (self.output / 'avvisi').mkdir()
+        (self.output / 'avvisi/settimana.webp').write_bytes(b'WEBP-fake')
         (self.output / 'secret.txt').write_bytes(b'secret')
-        self.data['volantini'] = [{'titolo': 'Festa', 'file': 'docs/festa.pdf'}]
+        self.data['volantini'] = [{'titolo': 'Festa', 'file': 'docs/festa.pdf', 'data': '2026-12-08'}]
+        self.data['avvisi'] = [{'titolo': 'Avviso', 'file': 'avvisi/settimana.webp', 'data': '2026-11-29'}]
         result = self.run_package()
         self.assertEqual(result.returncode, 0, result.stderr)
-        files = {str(p.relative_to(self.destination)): p.read_bytes() for p in self.destination.rglob('*') if p.is_file()}
-        self.assertEqual(files, {'index.html': HTML, '.nojekyll': b'', 'docs/festa.pdf': b'%PDF-fake'})
+        files = {p.relative_to(self.destination).as_posix(): p.read_bytes() for p in self.destination.rglob('*') if p.is_file()}
+        self.assertEqual(files, {'index.html': HTML, '.nojekyll': b'', 'docs/festa.pdf': b'%PDF-fake', 'avvisi/settimana.webp': b'WEBP-fake'})
 
     def test_rejects_duplicate_flyer_before_creation(self):
         flyer = self.output / 'festa.pdf'

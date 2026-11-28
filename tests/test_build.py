@@ -29,11 +29,11 @@ class BuildTest(unittest.TestCase):
         return subprocess.run([sys.executable, str(self.root / "build.py"), "--data", str(self.data), "--template", str(self.template), "--output", str(self.output)], capture_output=True, text=True)
 
     def test_populated_escaped(self):
-        data = dict(EMPTY, messe=[{"giorno": "<Domenica>", "ora": "10:00", "luogo": "Chiesa & casa"}], avvisi=[{"titolo": "<Festa>", "testo": "prima\nseconda & amici", "data": "2026-11-10"}])
+        data = dict(EMPTY, messe=[{"giorno": "<Domenica>", "ora": "10:00", "luogo": "Chiesa & casa"}, {"giorno": "Sabato", "ora": "18:00"}], avvisi=[{"titolo": "<Festa>", "testo": "prima\nseconda & amici", "data": "2026-11-10"}])
         result = self.run_build(data)
         self.assertEqual(result.returncode, 0, result.stderr)
         html = self.output.read_text(encoding="utf-8")
-        for value in ("&lt;Domenica&gt;", "Chiesa &amp; casa", "&lt;Festa&gt;", "seconda &amp; amici", "2026-11-10", "mass-row", "notice-text"):
+        for value in ("&lt;Domenica&gt;", "Chiesa &amp; casa", "Sabato", "18:00", "&lt;Festa&gt;", "seconda &amp; amici", "2026-11-10", "mass-row", "notice-text"):
             self.assertIn(value, html)
         self.assertNotIn("<Festa>", html)
 

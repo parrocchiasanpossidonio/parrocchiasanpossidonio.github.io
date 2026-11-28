@@ -38,7 +38,8 @@ def package(root, destination):
         raise ValueError('HTML incompleto')
     sources = []
     names = set()
-    for flyer in data['volantini']:
+    entries = [*data['volantini'], *(item for item in data['avvisi'] if 'file' in item)]
+    for flyer in entries:
         name = flyer['file']
         if name in names:
             raise ValueError('Volantino duplicato: ' + name)

@@ -1,25 +1,13 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { identita, NOTA_DEMO, rotte } from "../data/site";
 import { Link, usePath } from "../lib/router";
-import { cn } from "../utils/cn";
-import { Emblema, IconaArco, IconaBusta, IconaCampana, IconaChiudi, IconaCuore, IconaMenu } from "./Icone";
+import { IconaArco, IconaChiudi, IconaMenu } from "./Icone";
+import { LogoParrocchiaO } from "./LogoParrocchia";
 import { OrariCompatti } from "./Messe";
 import { Onda } from "./ui";
 
-/** Le tre destinazioni principali: sempre visibili da tablet in su e nella barra su smartphone. */
-const PRIORITARIE = ["/orari-messe", "/avvisi", "/contatti"];
-
-const voceBarra =
-  "group relative flex min-h-[3.75rem] w-full flex-col items-center justify-center gap-1 px-1 text-[0.8125rem] font-bold leading-none aria-[current=page]:text-minio";
-
-function Indicatore() {
-  return (
-    <span
-      aria-hidden="true"
-      className="absolute top-0 h-1 w-9 bg-minio-vivo opacity-0 group-aria-[current=page]:opacity-100"
-    />
-  );
-}
+/** Voci mostrate nell'intestazione: la privacy resta accessibile dal piè di pagina. */
+const rotteHeader = rotte.filter((r) => r.path !== "/privacy");
 
 export function Layout({ children }: { children: ReactNode }) {
   const path = usePath();
@@ -80,41 +68,33 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="z-30 border-b-2 border-ink bg-carta md:sticky md:top-0 print:hidden">
         <div className="contenitore flex items-center justify-between gap-4 py-2.5 md:py-3">
-          {/* Il nome accessibile coincide con il testo visibile, più una precisazione per i lettori di schermo */}
-          <Link to="/" className="flex min-h-11 items-center gap-3">
-            <Emblema className="h-11 w-11 shrink-0 text-indaco" />
-            <span className="leading-none">
-              <span className="rubrica block text-[0.6875rem]">Parrocchia di</span>{" "}
-              <span className="mt-0.5 block font-display text-[1.6rem] font-semibold leading-none tracking-[-0.02em]">
-                {identita.nomeBreve}
-              </span>
-              <span className="sr-only">: pagina iniziale</span>
-            </span>
+          <Link to="/" className="flex min-h-11 items-center">
+            <LogoParrocchiaO className="h-11 w-auto text-ink sm:h-12" />
+            <span className="sr-only">{identita.nome}: pagina iniziale</span>
           </Link>
 
           <nav aria-label="Principale" className="hidden md:block">
-            <ul className="flex items-center gap-0.5 xl:gap-1">
-              {rotte.map((r) => (
-                <li key={r.path} className={cn(!PRIORITARIE.includes(r.path) && "hidden xl:block")}>
+            <ul className="flex items-center gap-1">
+              {rotteHeader.map((r) => (
+                <li key={r.path}>
                   <Link to={r.path} className="voce-nav">
                     {r.breve}
                   </Link>
                 </li>
               ))}
-              <li className="ml-3 xl:hidden">
-                <button
-                  type="button"
-                  onClick={apriMenu}
-                  aria-haspopup="dialog"
-                  aria-expanded={menuAperto}
-                  className="btn btn-chiaro min-h-11 px-4 py-2"
-                >
-                  <IconaMenu className="size-5" />
-                  Menu
-                </button>
-              </li>
             </ul>
           </nav>
+
+          <button
+            type="button"
+            onClick={apriMenu}
+            aria-haspopup="dialog"
+            aria-expanded={menuAperto}
+            aria-label="Apri menu"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border-2 border-ink bg-carta text-ink hover:bg-carta-2 md:hidden"
+          >
+            <IconaMenu className="size-6" />
+          </button>
         </div>
       </header>
 
@@ -122,24 +102,17 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      {/* Su smartphone il piè di pagina lascia spazio alla barra fissa in basso */}
-      <footer className="su-indaco bg-indaco pb-[calc(3.75rem+env(safe-area-inset-bottom))] text-carta md:pb-0 print:hidden">
+      <footer className="su-indaco bg-indaco text-carta print:hidden">
         <Onda chiara className="mt-5" />
         <div className="contenitore grid gap-x-10 gap-y-12 pb-12 pt-10 md:grid-cols-2 xl:grid-cols-12">
           <div className="xl:col-span-4">
-            <div className="flex items-center gap-3">
-              <Emblema className="h-12 w-12 shrink-0 text-carta" />
-              <p className="font-display text-[1.6rem] font-medium leading-[1.05]">{identita.nome}</p>
-            </div>
-            <Link to="/contatti" className="link mt-3 inline-flex min-h-11 items-center">
-              Tutti i contatti
-            </Link>
+            <LogoParrocchiaO className="h-12 w-auto text-carta" />
+            <span className="sr-only">{identita.nome}</span>
           </div>
 
           <div className="xl:col-span-4">
-            <h2 className="rubrica">Orari delle Messe</h2>
+            <h2 className="rubrica">Orario delle celebrazioni</h2>
             <OrariCompatti className="mt-3" />
-
           </div>
 
           <nav aria-label="Piè di pagina" className="md:col-span-2 xl:col-span-4">
@@ -162,56 +135,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      {/* Smartphone: barra fissa a portata di pollice con le destinazioni principali */}
-      <nav
-        aria-label="Accesso rapido"
-        className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-carta pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
-      >
-        <ul className="grid grid-cols-5">
-          <li>
-            <Link to="/" className={voceBarra}>
-              <Indicatore />
-              <IconaArco />
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/orari-messe" className={voceBarra}>
-              <Indicatore />
-              <IconaCampana />
-              Messe
-            </Link>
-          </li>
-          <li>
-            <Link to="/avvisi" className={voceBarra}>
-              <Indicatore />
-              <IconaCuore />
-              Avvisi
-            </Link>
-          </li>
-          <li>
-            <Link to="/contatti" className={voceBarra}>
-              <Indicatore />
-              <IconaBusta />
-              Contatti
-            </Link>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={apriMenu}
-              aria-haspopup="dialog"
-              aria-expanded={menuAperto}
-              className={voceBarra}
-            >
-              <IconaMenu />
-              Menu
-            </button>
-          </li>
-        </ul>
-      </nav>
-
-      {/* Menu completo: schermo intero su smartphone, pannello laterale su tablet */}
+      {/* Menu completo su mobile */}
       <dialog
         ref={menu}
         className="menu-dialog su-indaco"
@@ -222,7 +146,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="flex h-full flex-col bg-indaco">
           <div className="flex items-center justify-between gap-4 border-b border-carta/25 px-5 py-3">
             <h2 id="menu-titolo" className="rubrica">
-              Menu · tutte le pagine
+              Menu
             </h2>
             <button
               type="button"
@@ -242,11 +166,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   onClick={chiudiMenu}
                   className="grid min-h-14 grid-cols-[2.75rem_1fr] items-baseline gap-x-2 py-3 hover:text-ocra aria-[current=page]:text-ocra"
                 >
-                  <Emblema className="h-6 w-6 self-center text-carta" />
+                  <IconaArco className="h-6 w-6 self-center text-carta" />
                   <span className="font-display text-[1.45rem] font-medium leading-tight">Home</span>
                 </Link>
               </li>
-              {rotte.map((r) => (
+              {rotteHeader.map((r) => (
                 <li key={r.path} className="border-b border-carta/20">
                   <Link
                     to={r.path}
@@ -263,8 +187,6 @@ export function Layout({ children }: { children: ReactNode }) {
               ))}
             </ul>
           </nav>
-
-
         </div>
       </dialog>
     </div>
