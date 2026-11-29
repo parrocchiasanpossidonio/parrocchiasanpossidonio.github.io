@@ -19,7 +19,9 @@ export function adapt(d) {
   if (d.schema_version !== 1 || !['messe', 'avvisi', 'volantini'].every(k => Array.isArray(d[k]))) throw Error('Schema non valido');
   for (const x of d.messe) {
     object(x, ['giorno', 'ora'], ['luogo']);
-    Object.values(x).forEach(text);
+    text(x.giorno);
+    if (typeof x.ora !== 'string') throw Error('Testo non valido');
+    if (x.luogo !== undefined && typeof x.luogo !== 'string') throw Error('Testo non valido');
   }
   for (const x of d.avvisi) {
     object(x, ['titolo'], ['file', 'testo', 'data']);

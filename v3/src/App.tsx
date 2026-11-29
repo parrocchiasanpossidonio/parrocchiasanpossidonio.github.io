@@ -28,7 +28,7 @@ export default function App() {
   const precedente = useRef(path);
 
   useEffect(() => {
-    document.title = `${titolo ? titolo + " · " : ""}Parrocchia di San Possidonio — anteprima`;
+    document.title = `${titolo ? titolo + " · " : ""}Parrocchia di San Possidonio`;
     if (precedente.current !== path) {
       precedente.current = path;
       vaiAlTitolo();

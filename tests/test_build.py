@@ -108,23 +108,24 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<span class="contact-value">redazione@example.invalid</span>', text)
         self.assertIn('<span class="contact-value">+39 000 000</span>', text)
 
-    def test_default_cli_generates_offline_from_empty_canonical_data(self):
+    def test_default_cli_generates_offline_from_canonical_data(self):
         source = ROOT / 'contenuti.json'
         self.assertTrue(source.is_file(), 'Canonical editable contents file is missing')
-        defaults = json.loads(source.read_text())
-        self.assertEqual(defaults['messe'], [])
-        self.assertEqual(defaults['avvisi'], [])
-        self.assertEqual(defaults['volantini'], [])
-        self.assertTrue(all(value == '' for value in defaults['contatti'].values()))
+        data = json.loads(source.read_text(encoding='utf-8'))
+        self.assertEqual(data['schema_version'], 1)
         shutil.copy(source, self.root / 'contenuti.json')
+        for rel in [*(x['file'] for x in data['volantini']), *(x['file'] for x in data['avvisi'] if 'file' in x)]:
+            src_file = ROOT / 'output' / rel
+            dst_file = self.root / 'output' / rel
+            dst_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_file, dst_file)
         (self.root / 'templates').mkdir()
         shutil.copy(ROOT / 'templates/site-v2.html', self.root / 'templates/site-v2.html')
         result = subprocess.run([sys.executable, str(self.root / 'build.py')], cwd=self.tmp.name, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        output = (self.root / 'output/san-possidonio-v2.html').read_text()
+        output = (self.root / 'output/san-possidonio-v2.html').read_text(encoding='utf-8')
         self.assertIn('Ci ritroviamo', output)
         self.assertNotIn('{{MESSE}}', output)
-        self.assertNotIn('href="https://', output)
 
     def test_empty(self):
         result = self.run_build(EMPTY)

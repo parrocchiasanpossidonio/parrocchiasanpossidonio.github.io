@@ -11,7 +11,7 @@ export function OrariCompatti({ className }: { className?: string }) {
       {contenuti.messe.map((m, i) => (
         <div key={i} className="flex flex-wrap justify-between gap-x-4 border-b border-current/20 py-2">
           <dt>{m.giorno}</dt>
-          <dd className="orario text-[1.35rem]">{m.ora}</dd>
+          {m.ora ? <dd className="orario text-[1.35rem]">{m.ora}</dd> : null}
         </div>
       ))}
     </dl>
@@ -40,7 +40,6 @@ export function Edicola({ className }: { className?: string }) {
         <Link to="/orari-celebrazioni" className="btn btn-ocra mt-5 w-full">
           Dettagli sugli orari <IconaFreccia className="size-5" />
         </Link>
-        <p className="mt-5 text-center text-[0.8rem] text-carta/80">Illustrazione simbolica</p>
       </div>
     </section>
   );

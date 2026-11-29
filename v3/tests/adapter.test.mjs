@@ -40,7 +40,7 @@ test("schema canonico attuale e varianti non sicure", async () => {
 test("supporta messe senza luogo, avvisi come immagine ed eventi con data", () => {
  const base = {
   schema_version: 1,
-  messe: [{giorno: 'Domenica', ora: '10:30'}],
+  messe: [{giorno: 'Domenica', ora: '10:30'}, {giorno: 'Santo rosario prima di ogni celebrazione', ora: ''}],
   avvisi: [{titolo: 'Avviso settimanale', file: 'avvisi/settimana.webp', data: '2026-11-29'}],
   volantini: [{titolo: 'Festa patronale', file: 'eventi/festa.jpg', data: '2026-12-08'}],
   contatti: {email: '', telefono: '', instagram: '', facebook: '', whatsapp: ''}

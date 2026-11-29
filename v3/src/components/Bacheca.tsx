@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { contenuti } from "../data/site";
 import { Link } from "../lib/router";
+import {
+  GrigliaPaginata,
+  LightboxImmagine,
+  ordinaAvvisi,
+  SchedaAnteprima,
+  type ElementoGalleria,
+} from "./Galleria";
 import { IconaFreccia } from "./Icone";
-import { LightboxImmagine, ordinaAvvisi, SchedaAnteprima, type ElementoGalleria } from "./Galleria";
 
 export function AvvisoSettimana() {
   const [selezionato, setSelezionato] = useState<ElementoGalleria | null>(null);
@@ -42,35 +48,5 @@ export function AvvisoSettimana() {
 }
 
 export function ElencoAvvisi() {
-  const [selezionato, setSelezionato] = useState<ElementoGalleria | null>(null);
-  const elenco = ordinaAvvisi(contenuti.avvisi);
-
-  if (!elenco.length) {
-    return (
-      <p className="border-2 border-dashed border-ink/60 px-6 py-8 font-display text-[1.3rem]">
-        Nessun avviso disponibile.
-      </p>
-    );
-  }
-
-  return (
-    <>
-      <ul className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {elenco.map((a, i) => (
-          <li key={a.file ?? `${a.titolo}-${i}`} className="flex">
-            <div className="w-full">
-              <SchedaAnteprima
-                titolo={a.titolo}
-                file={a.file}
-                data={a.data}
-                testo={a.testo}
-                onApri={setSelezionato}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-      <LightboxImmagine elemento={selezionato} onChiudi={() => setSelezionato(null)} />
-    </>
-  );
+  return <GrigliaPaginata elementi={ordinaAvvisi(contenuti.avvisi)} vuoto="Nessun avviso disponibile." />;
 }

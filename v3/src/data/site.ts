@@ -51,14 +51,16 @@ export const identita = {
   nome: "Parrocchia di San Possidonio",
   nomeBreve: "San Possidonio",
   localita: "San Possidonio",
+  // Campi facoltativi: compilare in seguito per mostrarli nel footer e nella pagina Privacy
+  denominazioneEstesa: "Parrochia di San Possidonio Vescovo, Diocesi di Carpi",
+  indirizzo: "Piazza Andreoli, 2, 41039 San Possidonio MO",
+  codiceFiscale: "",
 };
 
-export const NOTA_DEMO = "Anteprima locale: contenuti operativi da confermare. Non è il sito ufficiale.";
-
 export const rotte = [
-  { path: "/orari-celebrazioni", numero: "I", breve: "Orari", titolo: "Orario delle celebrazioni", sommario: "Celebrazioni" },
-  { path: "/avvisi", numero: "II", breve: "Avvisi", titolo: "Avvisi", sommario: "La bacheca" },
-  { path: "/eventi", numero: "III", breve: "Eventi", titolo: "Eventi", sommario: "Appuntamenti e locandine" },
-  { path: "/contatti", numero: "IV", breve: "Contatti", titolo: "Contatti", sommario: "Recapiti" },
-  { path: "/privacy", numero: "V", breve: "Privacy", titolo: "Privacy", sommario: "Informativa in bozza" },
+  { path: "/orari-celebrazioni", breve: "Orari", titolo: "Orario delle celebrazioni", sommario: "Celebrazioni" },
+  { path: "/avvisi", breve: "Avvisi", titolo: "Avvisi", sommario: "La bacheca" },
+  { path: "/eventi", breve: "Eventi", titolo: "Eventi", sommario: "Appuntamenti e locandine" },
+  { path: "/contatti", breve: "Contatti", titolo: "Contatti", sommario: "Recapiti" },
+  { path: "/privacy", breve: "Privacy", titolo: "Privacy", sommario: "Informativa" },
 ];

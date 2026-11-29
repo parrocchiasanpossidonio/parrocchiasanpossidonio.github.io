@@ -5,8 +5,8 @@ import { Link } from "../lib/router";
 export default function NonTrovata() {
   return (
     <>
-      <Intestazione numero="?" sezione="Indirizzo non riconosciuto" titolo="Pagina non trovata">
-        <p>L'indirizzo aperto non corrisponde a nessuna pagina del prototipo.</p>
+      <Intestazione sezione="Indirizzo non riconosciuto" titolo="Pagina non trovata">
+        <p>L'indirizzo aperto non corrisponde a nessuna pagina del sito.</p>
       </Intestazione>
 
       <section aria-labelledby="dove-andare" className="contenitore">
@@ -20,8 +20,7 @@ export default function NonTrovata() {
           <ul className="mt-9 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {rotte.map((r) => (
               <li key={r.path} className="border-b border-ink/30">
-                <Link to={r.path} className="flex min-h-12 items-baseline gap-3 py-2.5 hover:text-minio">
-                  <span className="rubrica w-8 shrink-0">{r.numero}</span>
+                <Link to={r.path} className="flex min-h-12 items-baseline py-2.5 hover:text-minio">
                   <span className="font-bold">{r.titolo}</span>
                 </Link>
               </li>

@@ -1,23 +1,15 @@
 import type { ReactNode } from "react";
-import type { Immagine } from "../data/site";
 import { Link } from "../lib/router";
 import { cn } from "../utils/cn";
-import { IconaClessidra, IconaFreccia } from "./Icone";
-
-const ROMANI = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-
-/** Numero romano per elenchi e capitoli (1 → I). */
-export const romano = (n: number) => ROMANI[n - 1] ?? String(n);
+import { IconaFreccia } from "./Icone";
 
 /* ------------------------------------------------------------------ Intestazione di pagina */
 
 export function Intestazione({
-  numero,
   sezione,
   titolo,
   children,
 }: {
-  numero: string;
   sezione: string;
   titolo: ReactNode;
   children?: ReactNode;
@@ -25,7 +17,6 @@ export function Intestazione({
   return (
     <header className="contenitore pb-9 pt-9 md:pt-12 lg:pb-12 lg:pt-16">
       <p className="rubrica flex items-center gap-3">
-        <span aria-hidden="true">{numero}</span>
         <span aria-hidden="true" className="h-0.5 w-8 bg-minio-vivo" />
         <span>{sezione}</span>
       </p>
@@ -80,103 +71,6 @@ export function Sezione({
   );
 }
 
-/* ------------------------------------------------------------------ Stato esplicito
-   Per informazioni volutamente non disponibili nel prototipo. */
-
-export function Stato({ titolo, children, className }: { titolo: string; children?: ReactNode; className?: string }) {
-  return (
-    <div className={cn("flex border-2 border-dashed border-ink/70 bg-carta", className)}>
-      <span aria-hidden="true" className="tratteggio w-4 shrink-0 border-r-2 border-dashed border-ink/70 sm:w-6" />
-      <div className="flex items-start gap-3.5 px-4 py-4 sm:px-5 sm:py-5">
-        <IconaClessidra className="mt-0.5 size-6 shrink-0 text-minio" />
-        <div className="min-w-0">
-          <p className="font-display text-[1.3rem] font-semibold leading-tight text-ink">{titolo}</p>
-          {children ? <div className="mt-1.5 text-[0.975rem] leading-normal text-ink-2">{children}</div> : null}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ Spazio editoriale predisposto */
-
-export function SpazioEditoriale({ titolo }: { titolo: string }) {
-  return (
-    <div className="flex min-h-44 flex-col justify-between gap-6 border-2 border-dashed border-ink/60 p-5">
-      <p className="rubrica text-ink-2">Spazio editoriale</p>
-      <div>
-        <h3 className="text-[1.45rem]">{titolo}</h3>
-        <p className="mt-1.5 text-[0.95rem] text-ink-2">Contenuto da predisporre.</p>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ Tavola illustrata */
-
-export function Tavola({
-  immagine,
-  forma = "rettangolo",
-  nota = "Illustrazione dimostrativa",
-  className,
-}: {
-  immagine: Immagine;
-  forma?: "rettangolo" | "lunetta" | "tondo";
-  nota?: string;
-  className?: string;
-}) {
-  return (
-    <figure className={className}>
-      <div
-        className={cn(
-          "border-2 border-ink bg-carta p-1.5",
-          forma === "lunetta" && "arco",
-          forma === "tondo" && "rounded-full",
-        )}
-      >
-        <img
-          src={immagine.src}
-          alt={immagine.alt}
-          width={immagine.larghezza}
-          height={immagine.altezza}
-          className={cn(
-            "block w-full object-cover",
-            forma === "rettangolo" && "aspect-[3/2]",
-            forma === "lunetta" && "arco aspect-[3/2]",
-            forma === "tondo" && "aspect-square rounded-full",
-          )}
-        />
-      </div>
-      <figcaption
-        className={cn(
-          "mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[0.9rem] leading-snug",
-          forma === "tondo" && "justify-center text-center",
-        )}
-      >
-        <span className="font-bold">{immagine.didascalia}</span>
-        <span className="text-ink-2">{nota}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
-/* ------------------------------------------------------------------ Segnaposto intenzionale per immagini */
-
-export function Segnaposto({ etichetta = "Spazio per immagini", className }: { etichetta?: string; className?: string }) {
-  return (
-    <div
-      role="img"
-      aria-label={`${etichetta}: nessuna immagine caricata`}
-      className={cn(
-        "tratteggio flex aspect-[3/2] items-center justify-center border-2 border-dashed border-ink/60 p-4 text-center",
-        className,
-      )}
-    >
-      <p className="rubrica bg-carta px-3 py-1.5 text-ink-2">{etichetta}</p>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ Piccoli elementi */
 
 export function FrecciaLink({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
@@ -185,19 +79,6 @@ export function FrecciaLink({ to, children, className }: { to: string; children:
       {children}
       <IconaFreccia className="size-5" />
     </Link>
-  );
-}
-
-export function Etichetta({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center border border-ink/50 px-2 py-0.5 text-[0.75rem] font-bold uppercase leading-normal tracking-[0.08em] text-ink-2",
-        className,
-      )}
-    >
-      {children}
-    </span>
   );
 }
 

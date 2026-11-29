@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { identita, NOTA_DEMO, rotte } from "../data/site";
+import { identita, rotte } from "../data/site";
 import { Link, usePath } from "../lib/router";
 import { IconaArco, IconaChiudi, IconaMenu } from "./Icone";
 import { LogoParrocchiaO } from "./LogoParrocchia";
@@ -58,14 +58,6 @@ export function Layout({ children }: { children: ReactNode }) {
         Vai al contenuto
       </a>
 
-      {/* Avvertenza: discreta ma sempre leggibile, anche in stampa */}
-      <aside
-        aria-label="Avvertenza"
-        className="border-b border-ink/25 bg-carta-2 px-4 py-1.5 text-center text-[0.8125rem] leading-snug text-ink"
-      >
-        <p>{NOTA_DEMO}</p>
-      </aside>
-
       <header className="z-30 border-b-2 border-ink bg-carta md:sticky md:top-0 print:hidden">
         <div className="contenitore flex items-center justify-between gap-4 py-2.5 md:py-3">
           <Link to="/" className="flex min-h-11 items-center">
@@ -108,6 +100,13 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="xl:col-span-4">
             <LogoParrocchiaO className="h-12 w-auto text-carta" />
             <span className="sr-only">{identita.nome}</span>
+            {identita.denominazioneEstesa || identita.indirizzo || identita.codiceFiscale ? (
+              <address className="mt-4 space-y-1 text-[0.9rem] leading-snug text-carta/80">
+                {identita.denominazioneEstesa ? <p className="font-bold text-carta">{identita.denominazioneEstesa}</p> : null}
+                {identita.indirizzo ? <p>{identita.indirizzo}</p> : null}
+                {identita.codiceFiscale ? <p>C.F. {identita.codiceFiscale}</p> : null}
+              </address>
+            ) : null}
           </div>
 
           <div className="xl:col-span-4">
@@ -175,13 +174,10 @@ export function Layout({ children }: { children: ReactNode }) {
                   <Link
                     to={r.path}
                     onClick={chiudiMenu}
-                    className="grid min-h-14 grid-cols-[2.75rem_1fr] items-baseline gap-x-2 py-2.5 hover:text-ocra aria-[current=page]:text-ocra"
+                    className="block min-h-14 py-2.5 hover:text-ocra aria-[current=page]:text-ocra"
                   >
-                    <span className="rubrica">{r.numero}</span>
-                    <span>
-                      <span className="block font-display text-[1.45rem] font-medium leading-tight">{r.titolo}</span>
-                      <span className="block text-[0.9rem] leading-snug text-carta/80">{r.sommario}</span>
-                    </span>
+                    <span className="block font-display text-[1.45rem] font-medium leading-tight">{r.titolo}</span>
+                    <span className="block text-[0.9rem] leading-snug text-carta/80">{r.sommario}</span>
                   </Link>
                 </li>
               ))}

@@ -8,6 +8,7 @@ export type ElementoGalleria = {
   file?: string;
   data?: string;
   testo?: string;
+  badge?: string;
 };
 
 export function isImmagine(file?: string): file is string {
@@ -264,5 +265,69 @@ export function LightboxImmagine({
         </div>
       ) : null}
     </dialog>
+  );
+}
+
+const PASSO_PAGINA = 12;
+
+export function GrigliaPaginata({
+  elementi,
+  vuoto,
+  perPagina = PASSO_PAGINA,
+}: {
+  elementi: ElementoGalleria[];
+  vuoto: string;
+  perPagina?: number;
+}) {
+  const [visibili, setVisibili] = useState(perPagina);
+  const [selezionato, setSelezionato] = useState<ElementoGalleria | null>(null);
+
+  if (!elementi.length) {
+    return (
+      <p className="border-2 border-dashed border-ink/60 bg-carta px-6 py-8 font-display text-[1.3rem]">
+        {vuoto}
+      </p>
+    );
+  }
+
+  const mostrati = elementi.slice(0, visibili);
+  const restanti = elementi.length - mostrati.length;
+
+  return (
+    <>
+      <ul className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {mostrati.map((e, i) => (
+          <li key={`${e.file ?? e.titolo}-${i}`} className="flex">
+            <div className="w-full">
+              <SchedaAnteprima
+                titolo={e.titolo}
+                file={e.file}
+                data={e.data}
+                testo={e.testo}
+                badge={e.badge}
+                onApri={setSelezionato}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {restanti > 0 ? (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/25 pt-6">
+          <p className="text-[0.95rem] text-ink-2">
+            Visualizzati {mostrati.length} di {elementi.length}
+          </p>
+          <button
+            type="button"
+            onClick={() => setVisibili((n) => n + perPagina)}
+            className="btn btn-chiaro"
+          >
+            Mostra altri ({Math.min(perPagina, restanti)})
+          </button>
+        </div>
+      ) : null}
+
+      <LightboxImmagine elemento={selezionato} onChiudi={() => setSelezionato(null)} />
+    </>
   );
 }
