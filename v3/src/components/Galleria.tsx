@@ -49,10 +49,12 @@ export function ImmagineDinamica({
   src,
   alt,
   className,
+  cover = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  cover?: boolean;
 }) {
   const [stato, setStato] = useState<"caricamento" | "pronta" | "errore">("caricamento");
 
@@ -71,18 +73,30 @@ export function ImmagineDinamica({
   return (
     <div className={cn("relative overflow-hidden bg-carta-2", stato === "caricamento" && "tratteggio", className)}>
       <img
-        src={src}
+        src={encodeURI(src)}
         alt={alt}
         loading="lazy"
         decoding="async"
         onLoad={() => setStato("pronta")}
         onError={() => setStato("errore")}
         className={cn(
-          "h-full w-full object-contain transition-opacity duration-300",
+          "h-full w-full transition-opacity duration-300",
+          cover ? "object-cover" : "object-contain",
           stato === "pronta" ? "opacity-100" : "opacity-0",
         )}
       />
     </div>
+  );
+}
+
+function BadgeEspandi() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute bottom-3.5 right-3.5 inline-flex items-center justify-center border-2 border-ink bg-carta p-2 text-ink shadow-[2px_2px_0_var(--color-ink)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+    >
+      <IconaEspandi className="size-4" />
+    </span>
   );
 }
 
@@ -118,10 +132,7 @@ export function SchedaAnteprima({
               alt={titolo}
               className={cn("w-full", grande ? "h-[24rem] sm:h-[34rem]" : "aspect-[4/3]")}
             />
-            <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 border-2 border-ink bg-carta px-2.5 py-1 text-xs font-bold text-ink shadow-[2px_2px_0_var(--color-ink)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5">
-              <IconaEspandi className="size-3.5" />
-              Ingrandisci
-            </span>
+            <BadgeEspandi />
           </div>
           <div className="flex flex-1 flex-col justify-between gap-2 p-4 sm:p-5">
             <div>
@@ -253,7 +264,7 @@ export function LightboxImmagine({
           <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-auto p-4 sm:p-8">
             {elemento.file ? (
               <img
-                src={elemento.file}
+                src={encodeURI(elemento.file)}
                 alt={elemento.titolo}
                 className="max-h-[78dvh] w-auto max-w-full border-2 border-carta/30 bg-carta object-contain"
               />
@@ -327,6 +338,74 @@ export function GrigliaPaginata({
         </div>
       ) : null}
 
+      <LightboxImmagine elemento={selezionato} onChiudi={() => setSelezionato(null)} />
+    </>
+  );
+}
+
+export type FotoGalleria =
+  | string
+  | {
+      file: string;
+      titolo?: string;
+      descrizione?: string;
+    };
+
+export function GalleriaFoto({
+  immagini,
+  titoloSezione,
+  vuoto = "Nessuna immagine disponibile al momento.",
+}: {
+  immagini: FotoGalleria[];
+  titoloSezione: string;
+  vuoto?: string;
+}) {
+  const [selezionato, setSelezionato] = useState<ElementoGalleria | null>(null);
+
+  if (!immagini.length) {
+    return (
+      <p className="border-2 border-dashed border-ink/60 bg-carta px-6 py-8 font-display text-[1.25rem]">
+        {vuoto}
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {immagini.map((item, i) => {
+          const file = typeof item === "string" ? item : item.file;
+          const titolo = typeof item === "object" && item.titolo?.trim() ? item.titolo.trim() : undefined;
+          const descrizione = typeof item === "object" && item.descrizione?.trim() ? item.descrizione.trim() : undefined;
+          const titoloLightbox = titolo ?? `${titoloSezione} — foto ${i + 1}`;
+          const alt = titolo ?? descrizione ?? titoloLightbox;
+          const haTesto = Boolean(titolo || descrizione);
+
+          return (
+            <li key={file} className="flex">
+              <button
+                type="button"
+                onClick={() => setSelezionato({ titolo: titoloLightbox, file, testo: descrizione })}
+                aria-label={`Ingrandisci ${alt}`}
+                className="group flex w-full flex-col border-2 border-ink bg-carta text-left shadow-[4px_4px_0_var(--color-carta-2)] transition-transform hover:-translate-y-0.5"
+              >
+                <div className={cn("relative w-full bg-carta-2 p-1.5", haTesto && "border-b-2 border-ink")}>
+                  <ImmagineDinamica src={file} alt={alt} cover className="aspect-[4/3] w-full" />
+                  <BadgeEspandi />
+                </div>
+                {haTesto ? (
+                  <div className="p-3.5">
+                    {titolo ? <h3 className="font-display text-[1.15rem] font-medium leading-snug">{titolo}</h3> : null}
+                    {descrizione ? (
+                      <p className={cn("text-[0.9rem] leading-snug text-ink-2", titolo && "mt-1")}>{descrizione}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
       <LightboxImmagine elemento={selezionato} onChiudi={() => setSelezionato(null)} />
     </>
   );

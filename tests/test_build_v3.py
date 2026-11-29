@@ -83,6 +83,21 @@ class BuildV3Contract(unittest.TestCase):
         self.assertEqual(target.read_text(), 'previous build')
         self.assertEqual(sorted(str(p.relative_to(self.root)) for p in self.root.rglob('*')), before)
 
+    def test_collect_imm_galleries_preserves_optional_title_and_description(self):
+        (self.root / 'output/imm/presepe').mkdir(parents=True)
+        (self.root / 'output/imm/presepe/a.webp').write_bytes(b'a')
+        (self.root / 'output/imm/presepe/b.webp').write_bytes(b'b')
+        data_dir = self.root / 'v3/src/data'
+        data_dir.mkdir(parents=True)
+        (data_dir / 'gallerie.json').write_text(json.dumps({
+            'presepe': [{'file': 'imm/presepe/a.webp', 'titolo': 'Mulino', 'descrizione': 'Dettaglio del mulino'}]
+        }))
+        result = module().collect_imm_galleries(self.root)
+        self.assertEqual(result['presepe'], [
+            {'file': 'imm/presepe/a.webp', 'titolo': 'Mulino', 'descrizione': 'Dettaglio del mulino'},
+            {'file': 'imm/presepe/b.webp'},
+        ])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

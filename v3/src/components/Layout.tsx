@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { identita, rotte } from "../data/site";
 import { Link, usePath } from "../lib/router";
+import { cn } from "../utils/cn";
 import { IconaArco, IconaChiudi, IconaMenu } from "./Icone";
 import { LogoParrocchiaO } from "./LogoParrocchia";
 import { OrariCompatti } from "./Messe";
@@ -8,6 +9,7 @@ import { Onda } from "./ui";
 
 /** Voci mostrate nell'intestazione: la privacy resta accessibile dal piè di pagina. */
 const rotteHeader = rotte.filter((r) => r.path !== "/privacy");
+const PRIORITARIE = ["/orari-celebrazioni", "/avvisi", "/eventi", "/contatti"];
 
 export function Layout({ children }: { children: ReactNode }) {
   const path = usePath();
@@ -66,14 +68,26 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav aria-label="Principale" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {rotteHeader.map((r) => (
-                <li key={r.path}>
+                <li key={r.path} className={cn(!PRIORITARIE.includes(r.path) && "hidden xl:block")}>
                   <Link to={r.path} className="voce-nav">
                     {r.breve}
                   </Link>
                 </li>
               ))}
+              <li className="ml-3 xl:hidden">
+                <button
+                  type="button"
+                  onClick={apriMenu}
+                  aria-haspopup="dialog"
+                  aria-expanded={menuAperto}
+                  className="btn btn-chiaro min-h-11 px-4 py-2"
+                >
+                  <IconaMenu className="size-5" />
+                  Menu
+                </button>
+              </li>
             </ul>
           </nav>
 

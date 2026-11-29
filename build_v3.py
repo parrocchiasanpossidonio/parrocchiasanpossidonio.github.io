@@ -1,10 +1,52 @@
 """Build the reference-based local preview; never deploys or installs packages."""
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+IMM_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
+
+
+def collect_imm_galleries(root):
+    """Discover image files inside output/imm/<folder>, preserving optional title/description."""
+    root = Path(root)
+    target = root / 'v3/src/data/gallerie.json'
+    existing = {}
+    if target.is_file():
+        try:
+            prev = json.loads(target.read_text(encoding='utf-8'))
+            if isinstance(prev, dict):
+                for entries in prev.values():
+                    if isinstance(entries, list):
+                        for entry in entries:
+                            if isinstance(entry, dict) and isinstance(entry.get('file'), str):
+                                existing[entry['file']] = entry
+        except (OSError, ValueError):
+            existing = {}
+
+    imm_dir = root / 'output/imm'
+    galleries = {}
+    if imm_dir.is_dir() and not imm_dir.is_symlink():
+        for folder in sorted(imm_dir.iterdir(), key=lambda p: p.name.lower()):
+            if not folder.is_dir() or folder.is_symlink() or folder.name.startswith('.'):
+                continue
+            files = []
+            for item in sorted(folder.iterdir(), key=lambda p: p.name.lower()):
+                if item.is_file() and not item.is_symlink() and not item.name.startswith('.') and item.suffix.lower() in IMM_EXTENSIONS:
+                    rel = f'imm/{folder.name}/{item.name}'
+                    entry = {'file': rel}
+                    prev_entry = existing.get(rel, {})
+                    for key in ('titolo', 'descrizione'):
+                        val = prev_entry.get(key)
+                        if isinstance(val, str) and val.strip():
+                            entry[key] = val.strip()
+                    files.append(entry)
+            galleries[folder.name] = files
+    if target.parent.is_dir():
+        target.write_text(json.dumps(galleries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return galleries
 
 
 def validate_content(root):
@@ -58,6 +100,7 @@ def build_project(root=ROOT):
     root = Path(root)
     validate_content(root)
     validate_frontend_content(root)
+    collect_imm_galleries(root)
     frontend = root / 'v3'
     modules = frontend / 'node_modules'
     typecheck = modules / 'typescript/bin/tsc'

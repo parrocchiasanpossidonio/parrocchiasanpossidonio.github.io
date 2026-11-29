@@ -64,6 +64,25 @@ def package(root, destination):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    imm_root = output / 'imm'
+    if imm_root.is_symlink():
+        raise ValueError('Link simbolico non consentito: imm')
+    if imm_root.is_dir():
+        for folder in sorted(imm_root.iterdir(), key=lambda p: p.name):
+            if folder.is_symlink():
+                raise ValueError('Link simbolico non consentito')
+            if not folder.is_dir() or folder.name.startswith('.'):
+                continue
+            for item in sorted(folder.iterdir(), key=lambda p: p.name):
+                if item.is_symlink():
+                    raise ValueError('Link simbolico non consentito')
+                if not item.is_file() or item.name.startswith('.'):
+                    continue
+                if item.suffix.lower() not in ('.pdf', '.png', '.jpg', '.jpeg', '.webp'):
+                    continue
+                target = destination / 'imm' / folder.name / item.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(item, target)
 
 
 def main():

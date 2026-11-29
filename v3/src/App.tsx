@@ -2,12 +2,16 @@ import { useEffect, useRef, type ComponentType } from "react";
 import { Layout } from "./components/Layout";
 import { usePath, vaiAlTitolo } from "./lib/router";
 import Avvisi from "./pages/Avvisi";
+import Caritas from "./pages/Caritas";
 import Contatti from "./pages/Contatti";
 import Eventi from "./pages/Eventi";
+import GrandePresepe from "./pages/GrandePresepe";
 import Home from "./pages/Home";
 import NonTrovata from "./pages/NonTrovata";
 import Orari from "./pages/Orari";
 import Privacy from "./pages/Privacy";
+import SagraCrocifisso from "./pages/SagraCrocifisso";
+import SantoPatrono from "./pages/SantoPatrono";
 
 const pagine: Record<string, { titolo: string; Vista: ComponentType }> = {
   "/": { titolo: "", Vista: Home },
@@ -16,6 +20,10 @@ const pagine: Record<string, { titolo: string; Vista: ComponentType }> = {
   "/avvisi": { titolo: "Avvisi", Vista: Avvisi },
   "/eventi": { titolo: "Eventi", Vista: Eventi },
   "/volantini": { titolo: "Eventi", Vista: Eventi },
+  "/grande-presepe": { titolo: "Grande Presepe", Vista: GrandePresepe },
+  "/sagra-del-crocifisso": { titolo: "Sagra del Crocifisso", Vista: SagraCrocifisso },
+  "/santo-patrono": { titolo: "Santo Patrono", Vista: SantoPatrono },
+  "/caritas": { titolo: "Caritas", Vista: Caritas },
   "/contatti": { titolo: "Contatti", Vista: Contatti },
   "/privacy": { titolo: "Privacy", Vista: Privacy },
 };

@@ -8,39 +8,40 @@ export function BannerWhatsApp() {
   const url = contenuti.contatti.whatsapp;
 
   return (
-    <section aria-labelledby="banner-whatsapp-titolo" className="contenitore py-4 lg:py-6">
-      <div className="su-indaco flex flex-col items-start justify-between gap-6 border-2 border-ink bg-indaco p-6 text-carta shadow-[6px_6px_0_var(--color-minio-vivo)] sm:flex-row sm:items-center sm:p-8">
-        <div className="flex items-start gap-4">
-          <IconaWhatsApp className="mt-1 size-9 shrink-0 text-ocra" />
-          <div>
-            <p className="rubrica">Canale WhatsApp</p>
-            <h2 id="banner-whatsapp-titolo" className="mt-1 text-[1.6rem] sm:text-[1.95rem]">
-              Segui il canale WhatsApp della parrocchia
-            </h2>
-            <p className="mt-1.5 max-w-[54ch] text-[0.975rem] text-carta/85">
-              Aggiornamenti rapidi su orari delle celebrazioni, avvisi settimanali ed eventi della comunità.
-            </p>
-          </div>
+    <aside
+      aria-labelledby="banner-whatsapp-titolo"
+      className="su-indaco flex flex-col items-start justify-between gap-5 border-2 border-ink bg-indaco p-5 text-carta shadow-[6px_6px_0_var(--color-minio-vivo)] sm:flex-row sm:items-center sm:p-6"
+    >
+      <div className="flex items-start gap-3.5">
+        <IconaWhatsApp className="mt-0.5 size-8 shrink-0 text-ocra" />
+        <div>
+          <p className="rubrica">Canale WhatsApp</p>
+          <h2 id="banner-whatsapp-titolo" className="mt-1 text-[1.4rem] leading-tight sm:text-[1.6rem]">
+            Segui il canale WhatsApp
+          </h2>
+          <p className="mt-1.5 max-w-[46ch] text-[0.95rem] leading-snug text-carta/85">
+            Entra nel gruppo per rimanere sempre aggiornato sugli eventi della comunità.
+          </p>
         </div>
-
-        {url ? (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ocra shrink-0"
-          >
-            <IconaWhatsApp className="size-5" />
-            Segui il canale
-          </a>
-        ) : (
-          <span className="inline-flex min-h-12 shrink-0 items-center gap-2 border-2 border-carta/40 px-4 py-2 text-sm font-bold text-carta/85">
-            <IconaWhatsApp className="size-5 text-ocra" />
-            Canale in arrivo
-          </span>
-        )}
       </div>
-    </section>
+
+      {url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ocra shrink-0"
+        >
+          <IconaWhatsApp className="size-5" />
+          Segui il canale
+        </a>
+      ) : (
+        <span className="inline-flex min-h-12 shrink-0 items-center gap-2 border-2 border-carta/40 px-4 py-2 text-sm font-bold text-carta/85">
+          <IconaWhatsApp className="size-5 text-ocra" />
+          Canale in arrivo
+        </span>
+      )}
+    </aside>
   );
 }
 

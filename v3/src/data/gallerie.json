@@ -1,0 +1,92 @@
+{
+  "caritas": [
+    {
+      "file": "imm/caritas/4bd8e44a6a02480f8a287721c0790d63.webp"
+    }
+  ],
+  "presepe": [
+    {
+      "file": "imm/presepe/360419AABB73DCC5.webp",
+      "titolo": "Il mulino ad acqua",
+      "descrizione": "Ricostruzione animata degli anni '40."
+    },
+    {
+      "file": "imm/presepe/525F09F2B4941865.webp"
+    },
+    {
+      "file": "imm/presepe/796A51D42504E891.webp"
+    },
+    {
+      "file": "imm/presepe/951EB7CCDCC09358.webp"
+    },
+    {
+      "file": "imm/presepe/ADB270C6A7EC1B29.webp"
+    },
+    {
+      "file": "imm/presepe/C60915FAC459CB40.webp"
+    },
+    {
+      "file": "imm/presepe/C67238C38599652A.webp"
+    },
+    {
+      "file": "imm/presepe/EF1F35E5617463A6.webp"
+    },
+    {
+      "file": "imm/presepe/F624F3B03EF88D79.webp"
+    },
+    {
+      "file": "imm/presepe/F90461D8B0C4162E.webp"
+    },
+    {
+      "file": "imm/presepe/FBEC8E17EEAAE01A.webp"
+    }
+  ],
+  "processione": [
+    {
+      "file": "imm/processione/08F075FD5B527B64.webp"
+    },
+    {
+      "file": "imm/processione/6124D68C4F750C22.webp"
+    },
+    {
+      "file": "imm/processione/80038049E3E57F36.webp"
+    },
+    {
+      "file": "imm/processione/8D178C8C1BE8DA7F.webp"
+    },
+    {
+      "file": "imm/processione/DC22861083EDBE7E.webp"
+    }
+  ],
+  "santo patrono": [
+    {
+      "file": "imm/santo patrono/5fab1aa2170845639040e2984a2ff561.webp"
+    },
+    {
+      "file": "imm/santo patrono/B54A4538AA38CFAF.webp"
+    }
+  ],
+  "storia crocifisso": [
+    {
+      "file": "imm/storia crocifisso/12E5372510851F62.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/20CA65FCDAE6641D.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/32A0664B47C9885E.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/334D005547EC49D9.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/646DFB9C9B0AE656.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/6A2F4EA9733AF26F.webp"
+    },
+    {
+      "file": "imm/storia crocifisso/C2A4DF59D2AA1A49.webp"
+    }
+  ]
+}

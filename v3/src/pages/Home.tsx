@@ -7,10 +7,10 @@ import { FrecciaLink, Onda, Sezione } from "../components/ui";
 export default function Home() {
   return (
     <>
-      {/* 1. Orari */}
+      {/* 1. Orari e Banner WhatsApp */}
       <section aria-labelledby="home-titolo" className="contenitore pb-10 pt-6 md:pt-12 lg:pb-14 lg:pt-10">
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-y-7">
+          <div className="md:col-span-2 lg:col-span-7 lg:col-start-1 lg:row-start-1">
             <h1 id="home-titolo" tabIndex={-1}>
               <span className="block text-[clamp(1.75rem,6.4vw,3rem)] font-normal italic leading-none text-indaco">
                 Parrocchia di
@@ -21,17 +21,21 @@ export default function Home() {
               </span>
             </h1>
             <Onda className="mt-5 w-36 md:mt-6" />
-            <p className="lead mt-6 max-w-[36ch]">
+          </div>
+
+          <Edicola className="md:row-span-2 lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:self-start" />
+
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
+            <p className="lead max-w-[36ch]">
               Qui trovi l'orario delle celebrazioni, gli avvisi, gli eventi e i contatti.
             </p>
           </div>
 
-          <Edicola className="lg:col-span-5" />
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-3">
+            <BannerWhatsApp />
+          </div>
         </div>
       </section>
-
-      {/* 2. Banner WhatsApp */}
-      <BannerWhatsApp />
 
       {/* 3. Avvisi */}
       <Sezione
