@@ -6,8 +6,19 @@
       "ora": ""
     }
   ],
-  "avvisi": [],
-  "volantini": [],
+  "avvisi": [
+    {
+      "titolo": "Dal 12 al 18 ottobre",
+      "file": "avvisi/20261129-153159-ee646486.jpeg"
+    }
+  ],
+  "volantini": [
+    {
+      "titolo": "Festa del ciao",
+      "file": "volantini/20261129-153235-08320af3.jpeg",
+      "data": "2026-10-23"
+    }
+  ],
   "contatti": {
     "email": "parrocchiasanpossidonio@gmail.com",
     "telefono": "351 176 7384",
