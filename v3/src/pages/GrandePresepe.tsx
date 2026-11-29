@@ -8,7 +8,7 @@ export default function GrandePresepe() {
   return (
     <>
       <Intestazione sezione="Tradizione natalizia" titolo="Grande Presepe">
-        <p>Il museo contadino all'aperto nel parco della settecentesca Villa Varini.</p>
+        {/* <p>Il museo contadino all'aperto nel parco della settecentesca Villa Varini.</p> */}
       </Intestazione>
 
       <Sezione id="presepe-storia" rubrica="Villa Varini" titolo="La tradizione del Grande Presepe">

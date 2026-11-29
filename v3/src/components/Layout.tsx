@@ -63,7 +63,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="z-30 border-b-2 border-ink bg-carta md:sticky md:top-0 print:hidden">
         <div className="contenitore flex items-center justify-between gap-4 py-2.5 md:py-3">
           <Link to="/" className="flex min-h-11 items-center">
-            <LogoParrocchiaO className="h-11 w-auto text-ink sm:h-12" />
+            <LogoParrocchiaO className="h-11 w-auto sm:h-12" />
             <span className="sr-only">{identita.nome}: pagina iniziale</span>
           </Link>
 
@@ -112,7 +112,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Onda chiara className="mt-5" />
         <div className="contenitore grid gap-x-10 gap-y-12 pb-12 pt-10 md:grid-cols-2 xl:grid-cols-12">
           <div className="xl:col-span-4">
-            <LogoParrocchiaO className="h-12 w-auto text-carta" />
+            <LogoParrocchiaO className="h-12 w-auto brightness-0 invert" />
             <span className="sr-only">{identita.nome}</span>
             {identita.denominazioneEstesa || identita.indirizzo || identita.codiceFiscale ? (
               <address className="mt-4 space-y-1 text-[0.9rem] leading-snug text-carta/80">

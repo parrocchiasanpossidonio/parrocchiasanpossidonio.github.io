@@ -5,7 +5,7 @@ export default function Contatti() {
   return (
     <>
       <Intestazione sezione="Recapiti" titolo="Contatti">
-        <p>Recapiti parrocchiali e canali social della comunità.</p>
+        {/* <p>Recapiti parrocchiali e canali social della comunità.</p> */}
       </Intestazione>
       <section className="contenitore">
         <ElencoContatti />

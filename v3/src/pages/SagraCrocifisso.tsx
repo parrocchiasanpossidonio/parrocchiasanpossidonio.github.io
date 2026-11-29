@@ -10,8 +10,8 @@ export default function SagraCrocifisso() {
   return (
     <>
       <Intestazione sezione="Festa parrocchiale" titolo="Sagra del Crocifisso">
-        <div className="space-y-4">
-          <p>La storia del Crocifisso venerato nella nostra chiesa parrocchiale e la processione della quarta domenica di agosto.</p>
+        {/* <div className="space-y-4"> */}
+          {/* <p>La storia del Crocifisso venerato nella nostra chiesa parrocchiale e la processione della quarta domenica di agosto.</p> */}
           {LETTURE_CROCIFISSO_PDF ? (
             <a
               href={LETTURE_CROCIFISSO_PDF}
@@ -32,7 +32,7 @@ export default function SagraCrocifisso() {
               Letture della Messa (PDF)
             </button>
           )}
-        </div>
+        {/* </div> */}
       </Intestazione>
 
       <Sezione id="crocifisso-storia" rubrica="Storia" titolo="Storia del Crocifisso">

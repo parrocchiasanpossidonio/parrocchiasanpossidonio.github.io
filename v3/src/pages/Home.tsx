@@ -25,11 +25,11 @@ export default function Home() {
 
           <Edicola className="md:row-span-2 lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:self-start" />
 
-          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
+          {/* <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
             <p className="lead max-w-[36ch]">
               Qui trovi l'orario delle celebrazioni, gli avvisi, gli eventi e i contatti.
             </p>
-          </div>
+          </div> */}
 
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-3">
             <BannerWhatsApp />

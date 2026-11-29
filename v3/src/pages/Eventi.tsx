@@ -5,7 +5,7 @@ export default function Eventi() {
   return (
     <>
       <Intestazione sezione="Appuntamenti" titolo="Eventi">
-        <p>Incontri, iniziative e locandine della parrocchia. Clicca su un'anteprima per aprirla.</p>
+        {/* <p>Incontri, iniziative e locandine della parrocchia. Clicca su un'anteprima per aprirla.</p> */}
       </Intestazione>
       <section className="contenitore">
         <ElencoEventi />

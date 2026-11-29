@@ -5,7 +5,7 @@ export default function Avvisi() {
   return (
     <>
       <Intestazione sezione="Bacheca" titolo="Avvisi">
-        <p>Seleziona un avviso per ingrandirlo e leggerlo nel dettaglio.</p>
+        {/* <p>Seleziona un avviso per ingrandirlo e leggerlo nel dettaglio.</p> */}
       </Intestazione>
       <section className="contenitore">
         <ElencoAvvisi />

@@ -8,7 +8,7 @@ export default function Caritas() {
   return (
     <>
       <Intestazione sezione="Servizio parrocchiale" titolo="Caritas">
-        <p>Centro di ascolto, accoglienza e sostegno della comunità parrocchiale.</p>
+        {/* <p>Centro di ascolto, accoglienza e sostegno della comunità parrocchiale.</p> */}
       </Intestazione>
 
       <Sezione id="caritas-orari" rubrica="Orari" titolo="Orari di apertura">

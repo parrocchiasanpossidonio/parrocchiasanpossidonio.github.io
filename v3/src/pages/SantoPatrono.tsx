@@ -8,7 +8,7 @@ export default function SantoPatrono() {
   return (
     <>
       <Intestazione sezione="16 maggio" titolo="Santo Patrono">
-        <p>San Possidonio vescovo, patrono della comunità parrocchiale.</p>
+        {/* <p>San Possidonio vescovo, patrono della comunità parrocchiale.</p> */}
       </Intestazione>
 
       <Sezione id="patrono-preghiera" rubrica="Preghiera" titolo="Preghiera a San Possidonio">
