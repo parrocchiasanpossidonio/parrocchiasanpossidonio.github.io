@@ -2,11 +2,23 @@
   "schema_version": 1,
   "messe": [
     {
-      "giorno": "prova",
-      "ora": ""
+      "giorno": "Feriale",
+      "ora": "9:00"
+    },
+    {
+      "giorno": "Prefestiva",
+      "ora": "18:30"
+    },
+    {
+      "giorno": "Domenica e Festivi",
+      "ora": "9:30 e 11:00"
     }
   ],
   "avvisi": [
+    {
+      "titolo": "Avvisi dal 23 al 29 novembre",
+      "file": "avvisi/20261130-144620-7c3c20c4.jpeg"
+    },
     {
       "titolo": "Dal 12 al 18 ottobre",
       "file": "avvisi/20261129-153159-ee646486.jpeg"
@@ -14,9 +26,14 @@
   ],
   "volantini": [
     {
-      "titolo": "Festa del ciao",
-      "file": "volantini/20261129-153235-08320af3.jpeg",
-      "data": "2026-12-23"
+      "titolo": "Commemorazione vittime di femminicidio",
+      "file": "volantini/20261130-145111-7d9feb72.jpeg",
+      "data": "2026-11-25"
+    },
+    {
+      "titolo": "Presepi in mostra",
+      "file": "volantini/20261130-144950-edb87fc7.jpeg",
+      "data": "2026-12-24"
     }
   ],
   "contatti": {
