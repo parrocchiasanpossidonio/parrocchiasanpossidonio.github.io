@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ComponentType } from "react";
 import { Layout } from "./components/Layout";
+import { registraVisita } from "./lib/analytics";
 import { usePath, vaiAlTitolo } from "./lib/router";
 import Avvisi from "./pages/Avvisi";
 import Caritas from "./pages/Caritas";
@@ -36,7 +37,9 @@ export default function App() {
   const precedente = useRef(path);
 
   useEffect(() => {
-    document.title = `${titolo ? titolo + " · " : ""}Parrocchia di San Possidonio`;
+    const titoloCompleto = `${titolo ? titolo + " · " : ""}Parrocchia di San Possidonio`;
+    document.title = titoloCompleto;
+    registraVisita(path, titoloCompleto);
     if (precedente.current !== path) {
       precedente.current = path;
       vaiAlTitolo();

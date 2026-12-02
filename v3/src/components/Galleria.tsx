@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Avviso, Evento } from "../data/site";
+import { registraEvento } from "../lib/analytics";
 import { cn } from "../utils/cn";
 import { IconaChiudi, IconaDocumento, IconaEspandi } from "./Icone";
 
@@ -122,7 +123,10 @@ export function SchedaAnteprima({
       <article className="group flex flex-col border-2 border-ink bg-carta shadow-[5px_5px_0_var(--color-carta-2)]">
         <button
           type="button"
-          onClick={() => onApri({ titolo, file, data, testo })}
+          onClick={() => {
+            registraEvento(`locandina:${file}`, titolo);
+            onApri({ titolo, file, data, testo });
+          }}
           className="flex flex-1 flex-col text-left focus-visible:outline-offset-[-4px]"
           aria-label={`Apri ${titolo}`}
         >
@@ -181,6 +185,7 @@ export function SchedaAnteprima({
           href={file}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => registraEvento(`documento:${file}`, titolo)}
           className="link mt-4 inline-flex min-h-11 items-center gap-2"
         >
           <IconaDocumento className="size-5 shrink-0" />

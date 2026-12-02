@@ -54,6 +54,12 @@ export const gallerie: Record<string, FotoGalleria[]> = gallerieDati;
 /** Inserire qui l'URL del PDF esterno delle letture della Messa per la Sagra del Crocifisso. */
 export const LETTURE_CROCIFISSO_PDF = "";
 
+/**
+ * Codice sito GoatCounter (es. "parrocchiasanpossidonio" per https://parrocchiasanpossidonio.goatcounter.com/count).
+ * Lasciare vuoto finché l'account su goatcounter.com non è stato creato.
+ */
+export const GOATCOUNTER_CODE = "parrocchiasanpossidonio";
+
 export const identita = {
   nome: "Parrocchia di San Possidonio",
   nomeBreve: "San Possidonio",

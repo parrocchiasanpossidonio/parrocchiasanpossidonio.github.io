@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import { contenuti } from "../data/site";
+import { registraEvento } from "../lib/analytics";
 import { IconaBusta, IconaFacebook, IconaInstagram, IconaTelefono, IconaWhatsApp } from "./Icone";
 
 type Icona = ComponentType<SVGProps<SVGSVGElement>>;
@@ -30,6 +31,7 @@ export function BannerWhatsApp() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => registraEvento("canale:whatsapp-banner", "Canale WhatsApp")}
           className="btn btn-ocra shrink-0"
         >
           <IconaWhatsApp className="size-5" />
@@ -99,6 +101,7 @@ export function ElencoContatti() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => registraEvento(`canale:${label.toLowerCase()}`, label)}
                   aria-label={`Seguici su ${label}`}
                   title={label}
                   className="btn btn-chiaro min-h-12 gap-3"

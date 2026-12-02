@@ -1,8 +1,10 @@
 import { Intestazione } from "../components/ui";
 import { contenuti } from "../data/site";
+import { statisticheAttive } from "../lib/analytics";
 
 export default function Privacy() {
   const email = contenuti.contatti.email || "parrocchiasanpossidonio@gmail.com";
+  const conStatistiche = statisticheAttive();
 
   return (
     <>
@@ -25,11 +27,22 @@ export default function Privacy() {
 
           <div className="space-y-3">
             <h2 className="text-[1.6rem]">2. Cookie e dati raccolti dal sito</h2>
-            <p>
-              Questo sito non utilizza cookie di profilazione, sistemi di tracciamento o statistiche, né moduli di
-              raccolta dati. I font e le risorse grafiche sono serviti direttamente dalle pagine del sito senza
-              richiamare servizi esterni di terze parti durante la navigazione.
-            </p>
+            {conStatistiche ? (
+              <p>
+                Questo sito non utilizza cookie di profilazione, archiviazione locale a fini di tracciamento o moduli di
+                raccolta dati. Per conoscere in modo aggregato le pagine più consultate viene utilizzato{" "}
+                <strong>GoatCounter</strong>, uno strumento di statistica senza cookie che non profila i visitatori e
+                non memorizza gli indirizzi IP su disco (servizio ospitato nell'Unione Europea, Germania). La base
+                giuridica è il legittimo interesse alla manutenzione e al miglioramento informativo del sito (art. 6,
+                par. 1, lett. f GDPR). I font e le risorse grafiche restano serviti direttamente dalle pagine del sito.
+              </p>
+            ) : (
+              <p>
+                Questo sito non utilizza cookie di profilazione, sistemi di tracciamento o statistiche, né moduli di
+                raccolta dati. I font e le risorse grafiche sono serviti direttamente dalle pagine del sito senza
+                richiamare servizi esterni di terze parti durante la navigazione.
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
