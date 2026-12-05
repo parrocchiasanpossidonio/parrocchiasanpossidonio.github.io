@@ -16,6 +16,10 @@
   ],
   "avvisi": [
     {
+      "titolo": "Avvisi 30 novembre - 8 dicembre",
+      "file": "avvisi/20261205-133722-426773cb.jpeg"
+    },
+    {
       "titolo": "Avvisi dal 23 al 29 novembre",
       "file": "avvisi/20261130-144620-7c3c20c4.jpeg"
     },
@@ -25,6 +29,16 @@
     }
   ],
   "volantini": [
+    {
+      "titolo": "Avvento di carità",
+      "file": "volantini/20261205-133848-e51f831b.jpeg",
+      "data": "2026-12-06"
+    },
+    {
+      "titolo": "Stelle di natale AIL",
+      "file": "volantini/20261205-133755-31520404.jpeg",
+      "data": "2026-12-08"
+    },
     {
       "titolo": "Rinnovo del Consiglio Parrocchiale di Azione Cattolica",
       "file": "volantini/20261202-112151-b6788919.jpeg",
