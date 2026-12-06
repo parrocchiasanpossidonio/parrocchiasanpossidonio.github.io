@@ -16,7 +16,11 @@
   ],
   "avvisi": [
     {
-      "titolo": "Avvisi 30 novembre - 8 dicembre",
+      "titolo": "Avvisi dal 7 al 13 Dicembre",
+      "file": "avvisi/20261206-235037-e51d90c8.jpeg"
+    },
+    {
+      "titolo": "Avvisi dal 30 novembre al 8 dicembre",
       "file": "avvisi/20261205-133722-426773cb.jpeg"
     },
     {
@@ -24,11 +28,25 @@
       "file": "avvisi/20261130-144620-7c3c20c4.jpeg"
     },
     {
-      "titolo": "Dal 12 al 18 ottobre",
+      "titolo": "Avvidi dal 12 al 18 ottobre",
       "file": "avvisi/20261129-153159-ee646486.jpeg"
     }
   ],
   "volantini": [
+    {
+      "titolo": "Avvento 2026",
+      "file": "volantini/20261206-235312-c2cd31a9.jpeg"
+    },
+    {
+      "titolo": "Serate in ascolto della Parola di Dio",
+      "file": "volantini/20261206-235240-081c7786.jpeg",
+      "data": "2026-12-23"
+    },
+    {
+      "titolo": "Avvento di carità",
+      "file": "volantini/20261206-235114-c11797ad.jpeg",
+      "data": "2026-12-13"
+    },
     {
       "titolo": "Avvento di carità",
       "file": "volantini/20261205-133848-e51f831b.jpeg",
