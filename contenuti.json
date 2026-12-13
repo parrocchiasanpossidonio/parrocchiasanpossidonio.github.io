@@ -16,6 +16,10 @@
   ],
   "avvisi": [
     {
+      "titolo": "Avvisi dal 14 al 20 Dicembre",
+      "file": "avvisi/20261213-232647-50013c8c.jpeg"
+    },
+    {
       "titolo": "Avvisi dal 7 al 13 Dicembre",
       "file": "avvisi/20261206-235037-e51d90c8.jpeg"
     },
@@ -28,11 +32,16 @@
       "file": "avvisi/20261130-144620-7c3c20c4.jpeg"
     },
     {
-      "titolo": "Avvidi dal 12 al 18 ottobre",
+      "titolo": "Avvisi dal 12 al 18 ottobre",
       "file": "avvisi/20261129-153159-ee646486.jpeg"
     }
   ],
   "volantini": [
+    {
+      "titolo": "Avvento di carità",
+      "file": "volantini/20261213-232714-d50f2027.jpeg",
+      "data": "2026-12-20"
+    },
     {
       "titolo": "Avvento 2026",
       "file": "volantini/20261206-235312-c2cd31a9.jpeg"
