@@ -132,8 +132,6 @@ def build_project(root=ROOT):
     )
     subprocess.run(['node', str(prerender)], cwd=frontend, env=build_env, check=True)
 
-    output = root / 'output/san-possidonio-v3.html'
-    publish_built_html(dist_dir / 'index.html', output)
     return dist_dir
 
 
