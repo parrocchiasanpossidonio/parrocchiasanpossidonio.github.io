@@ -2,8 +2,6 @@ import { contenuti, identita } from "./site";
 
 export const SITE_URL = "https://parrocchiasanpossidonio.github.io";
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
 
 export type RouteSeo = {
   path: string;
