@@ -16,6 +16,10 @@
   ],
   "avvisi": [
     {
+      "titolo": "Celebrazioni filo al 12 Gennaio",
+      "file": "avvisi/20261222-122050-c02363c4.jpeg"
+    },
+    {
       "titolo": "Avvisi dal 14 al 20 Dicembre",
       "file": "avvisi/20261213-232647-50013c8c.jpeg"
     },
@@ -37,6 +41,19 @@
     }
   ],
   "volantini": [
+    {
+      "titolo": "Vangelo nelle case",
+      "file": "volantini/20261222-122246-c946020f.jpeg"
+    },
+    {
+      "titolo": "Grade Presepe",
+      "file": "volantini/20261222-122209-7a804201.jpeg"
+    },
+    {
+      "titolo": "Avvento di carità",
+      "file": "volantini/20261222-122142-3e8cb854.jpeg",
+      "data": "2026-12-27"
+    },
     {
       "titolo": "Avvento di carità",
       "file": "volantini/20261213-232714-d50f2027.jpeg",
