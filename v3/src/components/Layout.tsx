@@ -39,7 +39,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [path]);
 
   function saltaAlContenuto(evento: MouseEvent<HTMLAnchorElement>) {
-    // Con la navigazione ad hash l'ancora non deve modificare l'indirizzo.
+    // Evita di aggiungere #contenuto all'URL corrente.
     evento.preventDefault();
     const principale = document.getElementById("contenuto");
     principale?.focus({ preventScroll: true });

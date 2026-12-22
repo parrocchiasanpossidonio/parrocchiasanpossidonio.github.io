@@ -10,6 +10,18 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(REPO))
 from build import validate
 
+RESERVED_ROOT_NAMES = {
+    'index.html',
+    '404.html',
+    '.nojekyll',
+    'build-info.json',
+    'robots.txt',
+    'sitemap.xml',
+    'favicon.ico',
+    'og-image.png',
+    'assets',
+}
+
 
 def reject_symlinks(path):
     path = path.absolute()
@@ -18,24 +30,71 @@ def reject_symlinks(path):
             raise ValueError('Link simbolico non consentito: ' + str(component))
 
 
-def package(root, destination):
+def check_html_document(html_path):
+    html = html_path.read_text(encoding='utf-8').lower()
+    if not all(tag in html for tag in ('<!doctype html', '<html', '</html>', '<head', '</head>', '<body', '</body>')):
+        raise ValueError('HTML incompleto: ' + html_path.name)
+
+
+def collect_dist_files(dist_dir):
+    """Collect built static files from v3/dist safely, rejecting symlinks."""
+    if dist_dir.is_symlink():
+        raise ValueError('Link simbolico non consentito: ' + str(dist_dir))
+    files = []
+    for item in sorted(dist_dir.rglob('*')):
+        if item.is_symlink():
+            raise ValueError('Link simbolico non consentito: ' + str(item))
+        if item.is_dir():
+            continue
+        rel = item.relative_to(dist_dir).as_posix()
+        if any(part.startswith('.') for part in rel.split('/')):
+            continue
+        if item.suffix.lower() in ('.html', '.htm'):
+            check_html_document(item)
+        files.append((rel, item))
+    return files
+
+
+def package(root, destination, replace=False):
     reject_symlinks(root / 'contenuti.json')
-    reject_symlinks(root / 'output' / 'san-possidonio-v3.html')
-    reject_symlinks(destination)
+    dist_dir = root / 'v3' / 'dist'
+    use_dist = (dist_dir / 'index.html').is_file()
+    if use_dist:
+        reject_symlinks(dist_dir / 'index.html')
+    else:
+        reject_symlinks(root / 'output' / 'san-possidonio-v3.html')
+    if replace:
+        reject_symlinks(destination.parent)
+    else:
+        reject_symlinks(destination)
     root = root.resolve()
+    if replace and destination.is_symlink():
+        destination.unlink()
     destination = destination.resolve()
     if destination == root or (root in destination.parents and destination.parent != root):
         raise ValueError('Destinazione nella directory sorgente')
     if destination.exists():
-        raise ValueError('Destinazione già esistente')
+        if not replace:
+            raise ValueError('Destinazione già esistente')
+        if destination.is_file():
+            destination.unlink()
+        else:
+            shutil.rmtree(destination)
     if not destination.parent.is_dir():
         raise ValueError('Directory padre inesistente')
     data = json.loads((root / 'contenuti.json').read_text(encoding='utf-8'))
     validate(data)
     output = root / 'output'
-    html = (output / 'san-possidonio-v3.html').read_text(encoding='utf-8').lower()
-    if not all(tag in html for tag in ('<!doctype html', '<html', '</html>', '<head', '</head>', '<body', '</body>')):
-        raise ValueError('HTML incompleto')
+
+    dist_files = []
+    if use_dist:
+        dist_files = collect_dist_files(dist_dir)
+    else:
+        check_html_document(output / 'san-possidonio-v3.html')
+
+    dist_rel_set = {rel.lower() for rel, _ in dist_files}
+    dist_root_files = {rel.lower() for rel, _ in dist_files if '/' not in rel}
+
     sources = []
     names = set()
     entries = [*data['volantini'], *(item for item in data['avvisi'] if 'file' in item)]
@@ -45,7 +104,10 @@ def package(root, destination):
             raise ValueError('Volantino duplicato: ' + name)
         names.add(name)
         parts = name.split('/')
-        if (parts[0].lower() in ('index.html', '.nojekyll', 'build-info.json')
+        if (parts[0].lower() in RESERVED_ROOT_NAMES
+                or name.lower() in dist_rel_set
+                or parts[0].lower() in dist_root_files
+                or any(rel.startswith(name.lower() + '/') for rel in dist_rel_set)
                 or any(not p or p.startswith('.') or any(c in p for c in ('\\', ':', '%')) or any(ord(c) < 32 or ord(c) == 127 for c in p) for p in parts)
                 or Path(name).suffix.lower() not in ('.pdf', '.png', '.jpg', '.jpeg', '.webp')):
             raise ValueError('Percorso volantino non valido')
@@ -57,8 +119,15 @@ def package(root, destination):
         if not source.is_file():
             raise ValueError('Volantino inesistente')
         sources.append((name, source))
+
     destination.mkdir()
-    shutil.copyfile(output / 'san-possidonio-v3.html', destination / 'index.html')
+    if use_dist:
+        for rel, source in dist_files:
+            target = destination / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+    else:
+        shutil.copyfile(output / 'san-possidonio-v3.html', destination / 'index.html')
     (destination / '.nojekyll').touch()
     for name, source in sources:
         target = destination / name
@@ -89,8 +158,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', type=Path, default=REPO)
     parser.add_argument('--destination', type=Path)
+    parser.add_argument('--replace', action='store_true', help='Sostituisce la cartella di destinazione se già esistente')
     args = parser.parse_args()
-    package(args.root, args.destination or args.root / '_site')
+    package(args.root, args.destination or args.root / '_site', replace=args.replace)
 
 
 if __name__ == '__main__':

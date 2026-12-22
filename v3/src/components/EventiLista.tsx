@@ -1,8 +1,16 @@
+import { useEffect, useState } from "react";
 import { contenuti } from "../data/site";
 import { eventiDaSvolgere, GrigliaPaginata, oggiIso, type ElementoGalleria } from "./Galleria";
 
+const DATA_INIZIALE = typeof __BUILD_DATE__ === "string" && __BUILD_DATE__ ? __BUILD_DATE__ : oggiIso();
+
 export function ElencoEventi({ soloFuturi = false }: { soloFuturi?: boolean }) {
-  const oggi = oggiIso();
+  const [oggi, setOggi] = useState(DATA_INIZIALE);
+
+  useEffect(() => {
+    const reale = oggiIso();
+    if (reale !== oggi) setOggi(reale);
+  }, [oggi]);
 
   const lista: ElementoGalleria[] = soloFuturi
     ? eventiDaSvolgere(contenuti.volantini, oggi)

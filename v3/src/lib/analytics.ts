@@ -19,6 +19,7 @@ declare global {
 }
 
 const CODE_REGEX = /^[a-z0-9-]+$/i;
+const IMMEDIATE_STRIP_PARAMS = ["fbclid"];
 const TRACKING_PARAMS = [
   "utm_source",
   "utm_medium",
@@ -71,14 +72,14 @@ function ambientePubblicoAttivo(): boolean {
   return !hostLocale(window.location.hostname);
 }
 
-function pulisciUrlTracciamento() {
+function pulisciParametriUrl(parametri: readonly string[]) {
   if (typeof window === "undefined" || typeof window.history?.replaceState !== "function") return;
   if (!window.location.search) return;
 
   try {
     const url = new URL(window.location.href);
     let modificato = false;
-    for (const param of TRACKING_PARAMS) {
+    for (const param of parametri) {
       if (url.searchParams.has(param)) {
         url.searchParams.delete(param);
         modificato = true;
@@ -94,13 +95,14 @@ function pulisciUrlTracciamento() {
 }
 
 function invia(payload: GoatCounterPayload) {
+  pulisciParametriUrl(IMMEDIATE_STRIP_PARAMS);
   if (!ambientePubblicoAttivo()) return;
   const code = codiceValido();
   if (!code || scriptFallito) return;
 
   if (typeof window.goatcounter?.count === "function") {
     window.goatcounter.count(payload);
-    pulisciUrlTracciamento();
+    pulisciParametriUrl(TRACKING_PARAMS);
     return;
   }
 
@@ -127,19 +129,19 @@ function assicuraScript(code: string) {
         if (next) count(next);
       }
     }
-    pulisciUrlTracciamento();
+    pulisciParametriUrl(TRACKING_PARAMS);
   };
 
   script.onerror = () => {
     scriptFallito = true;
     codaEventi.length = 0;
-    pulisciUrlTracciamento();
+    pulisciParametriUrl(TRACKING_PARAMS);
   };
 
   document.head.appendChild(script);
 }
 
-/** Registra la visualizzazione di una vista della SPA (router hash). */
+/** Registra la visualizzazione di una pagina. */
 export function registraVisita(path: string, title: string) {
   const payload: GoatCounterPayload = primaVisitaRegistrata
     ? { path, title, referrer: "" }

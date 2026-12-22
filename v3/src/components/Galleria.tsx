@@ -12,6 +12,13 @@ export type ElementoGalleria = {
   badge?: string;
 };
 
+export function risolviPercorsoRisorsa(file: string): string {
+  if (/^(?:https?:|data:|blob:|\/)/i.test(file)) return encodeURI(file);
+  const base = import.meta.env.BASE_URL || "/";
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return encodeURI(`${prefix}${file}`);
+}
+
 export function isImmagine(file?: string): file is string {
   return Boolean(file && /\.(png|jpe?g|webp)$/i.test(file));
 }
@@ -58,10 +65,17 @@ export function ImmagineDinamica({
   cover?: boolean;
 }) {
   const [stato, setStato] = useState<"caricamento" | "pronta" | "errore">("caricamento");
+  const imgRef = useRef<HTMLImageElement>(null);
+  const url = risolviPercorsoRisorsa(src);
 
   useEffect(() => {
-    setStato("caricamento");
-  }, [src]);
+    const img = imgRef.current;
+    if (img && img.complete) {
+      setStato(img.naturalWidth > 0 ? "pronta" : "errore");
+    } else {
+      setStato("caricamento");
+    }
+  }, [url]);
 
   if (stato === "errore") {
     return (
@@ -74,16 +88,16 @@ export function ImmagineDinamica({
   return (
     <div className={cn("relative overflow-hidden bg-carta-2", stato === "caricamento" && "tratteggio", className)}>
       <img
-        src={encodeURI(src)}
+        ref={imgRef}
+        src={url}
         alt={alt}
         loading="lazy"
         decoding="async"
         onLoad={() => setStato("pronta")}
         onError={() => setStato("errore")}
         className={cn(
-          "h-full w-full transition-opacity duration-300",
+          "h-full w-full",
           cover ? "object-cover" : "object-contain",
-          stato === "pronta" ? "opacity-100" : "opacity-0",
         )}
       />
     </div>
@@ -182,7 +196,7 @@ export function SchedaAnteprima({
           <h3 className="mt-2 text-[1.4rem]">{titolo}</h3>
         </div>
         <a
-          href={file}
+          href={risolviPercorsoRisorsa(file)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => registraEvento(`documento:${file}`, titolo)}
@@ -269,7 +283,7 @@ export function LightboxImmagine({
           <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-auto p-4 sm:p-8">
             {elemento.file ? (
               <img
-                src={encodeURI(elemento.file)}
+                src={risolviPercorsoRisorsa(elemento.file)}
                 alt={elemento.titolo}
                 className="max-h-[78dvh] w-auto max-w-full border-2 border-carta/30 bg-carta object-contain"
               />

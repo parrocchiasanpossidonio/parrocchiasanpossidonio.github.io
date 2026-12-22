@@ -131,3 +131,45 @@ class PackagePagesTest(unittest.TestCase):
         original.symlink_to(real)
         self.assertNotEqual(self.run_package().returncode, 0)
         self.assertFalse(self.destination.exists())
+
+    def test_exports_multifile_dist_routes_assets_and_coexisting_avvisi(self):
+        dist = self.root / 'v3' / 'dist'
+        (dist / 'assets').mkdir(parents=True)
+        (dist / 'avvisi').mkdir(parents=True)
+        (dist / 'grande-presepe').mkdir(parents=True)
+        (dist / 'index.html').write_bytes(HTML)
+        (dist / '404.html').write_bytes(HTML)
+        (dist / 'robots.txt').write_bytes(b'User-agent: *\nAllow: /\n')
+        (dist / 'sitemap.xml').write_bytes(b'<urlset></urlset>')
+        (dist / 'assets/app.js').write_bytes(b'console.log(1);')
+        (dist / 'avvisi/index.html').write_bytes(HTML)
+        (dist / 'grande-presepe/index.html').write_bytes(HTML)
+        (self.output / 'avvisi').mkdir()
+        (self.output / 'avvisi/settimana.webp').write_bytes(b'WEBP-fake')
+        self.data['avvisi'] = [{'titolo': 'Avviso', 'file': 'avvisi/settimana.webp'}]
+        result = self.run_package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        files = {p.relative_to(self.destination).as_posix(): p.read_bytes() for p in self.destination.rglob('*') if p.is_file()}
+        self.assertEqual(files, {
+            '.nojekyll': b'',
+            '404.html': HTML,
+            'index.html': HTML,
+            'robots.txt': b'User-agent: *\nAllow: /\n',
+            'sitemap.xml': b'<urlset></urlset>',
+            'assets/app.js': b'console.log(1);',
+            'avvisi/index.html': HTML,
+            'avvisi/settimana.webp': b'WEBP-fake',
+            'grande-presepe/index.html': HTML,
+        })
+
+    def test_rejects_flyer_colliding_with_dist_root_file_or_reserved_dir(self):
+        dist = self.root / 'v3' / 'dist'
+        dist.mkdir(parents=True)
+        (dist / 'index.html').write_bytes(HTML)
+        (dist / 'robots.txt').write_bytes(b'User-agent: *\n')
+        (self.output / 'assets').mkdir()
+        (self.output / 'assets/flyer.pdf').write_bytes(b'%PDF-fake')
+        self.data['volantini'] = [{'titolo': 'x', 'file': 'assets/flyer.pdf'}]
+        result = self.run_package()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.destination.exists())

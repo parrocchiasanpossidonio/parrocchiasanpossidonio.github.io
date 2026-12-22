@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ComponentType } from "react";
 import { Layout } from "./components/Layout";
+import { getRouteSeo, SITE_URL } from "./data/seo";
 import { registraVisita } from "./lib/analytics";
-import { usePath, vaiAlTitolo } from "./lib/router";
+import { navigate, RouterProvider, usePath, vaiAlTitolo } from "./lib/router";
 import Avvisi from "./pages/Avvisi";
 import Caritas from "./pages/Caritas";
 import Contatti from "./pages/Contatti";
@@ -14,37 +15,53 @@ import Privacy from "./pages/Privacy";
 import SagraCrocifisso from "./pages/SagraCrocifisso";
 import SantoPatrono from "./pages/SantoPatrono";
 
-const pagine: Record<string, { titolo: string; Vista: ComponentType }> = {
-  "/": { titolo: "", Vista: Home },
-  "/orari-celebrazioni": { titolo: "Orario delle celebrazioni", Vista: Orari },
-  "/orari-messe": { titolo: "Orario delle celebrazioni", Vista: Orari },
-  "/avvisi": { titolo: "Avvisi", Vista: Avvisi },
-  "/eventi": { titolo: "Eventi", Vista: Eventi },
-  "/volantini": { titolo: "Eventi", Vista: Eventi },
-  "/grande-presepe": { titolo: "Grande Presepe", Vista: GrandePresepe },
-  "/sagra-del-crocifisso": { titolo: "Sagra del Crocifisso", Vista: SagraCrocifisso },
-  "/santo-patrono": { titolo: "Santo Patrono", Vista: SantoPatrono },
-  "/caritas": { titolo: "Caritas", Vista: Caritas },
-  "/contatti": { titolo: "Contatti", Vista: Contatti },
-  "/privacy": { titolo: "Privacy", Vista: Privacy },
+const pagine: Record<string, ComponentType> = {
+  "/": Home,
+  "/orari-celebrazioni": Orari,
+  "/orari-messe": Orari,
+  "/avvisi": Avvisi,
+  "/eventi": Eventi,
+  "/volantini": Eventi,
+  "/grande-presepe": GrandePresepe,
+  "/sagra-del-crocifisso": SagraCrocifisso,
+  "/santo-patrono": SantoPatrono,
+  "/caritas": Caritas,
+  "/contatti": Contatti,
+  "/privacy": Privacy,
 };
 
-export default function App() {
+function aggiornaMetaTag(selettore: string, attributo: "content" | "href", valore: string) {
+  document.head.querySelector(selettore)?.setAttribute(attributo, valore);
+}
+
+function AppContenuto() {
   const path = usePath();
-  const pagina = pagine[path];
-  const Vista = pagina?.Vista ?? NonTrovata;
-  const titolo = pagina?.titolo ?? "Pagina non trovata";
+  const Vista = pagine[path] ?? NonTrovata;
+  const seo = getRouteSeo(path);
   const precedente = useRef(path);
 
   useEffect(() => {
-    const titoloCompleto = `${titolo ? titolo + " · " : ""}Parrocchia di San Possidonio`;
-    document.title = titoloCompleto;
-    registraVisita(path, titoloCompleto);
+    // Migra eventuali vecchi link ad hash (#/percorso) a percorsi reali.
+    if (window.location.pathname === "/" && window.location.hash.startsWith("#/")) {
+      navigate(path, { replace: true });
+    }
+
+    document.title = seo.title;
+    aggiornaMetaTag('meta[name="description"]', "content", seo.description);
+    aggiornaMetaTag('meta[name="robots"]', "content", seo.robots);
+    aggiornaMetaTag('link[rel="canonical"]', "href", `${SITE_URL}${seo.canonicalPath}`);
+    aggiornaMetaTag('meta[property="og:title"]', "content", seo.title);
+    aggiornaMetaTag('meta[property="og:description"]', "content", seo.description);
+    aggiornaMetaTag('meta[property="og:url"]', "content", `${SITE_URL}${seo.canonicalPath}`);
+    aggiornaMetaTag('meta[name="twitter:title"]', "content", seo.title);
+    aggiornaMetaTag('meta[name="twitter:description"]', "content", seo.description);
+
+    registraVisita(path, seo.title);
     if (precedente.current !== path) {
       precedente.current = path;
       vaiAlTitolo();
     }
-  }, [path, titolo]);
+  }, [path, seo]);
 
   return (
     <Layout>
@@ -52,5 +69,13 @@ export default function App() {
         <Vista />
       </div>
     </Layout>
+  );
+}
+
+export default function App({ ssrPath }: { ssrPath?: string }) {
+  return (
+    <RouterProvider ssrPath={ssrPath}>
+      <AppContenuto />
+    </RouterProvider>
   );
 }
