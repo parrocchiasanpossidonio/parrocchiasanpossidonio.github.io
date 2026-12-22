@@ -18,7 +18,7 @@ RESERVED_ROOT_NAMES = {
     'robots.txt',
     'sitemap.xml',
     'favicon.ico',
-    'og-image.png',
+    'og-image.jpg',
     'assets',
 }
 
