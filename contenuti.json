@@ -16,6 +16,10 @@
   ],
   "avvisi": [
     {
+      "titolo": "Avvisi dal 1 al 6 Gennaio",
+      "file": "avvisi/20261229-223710-b1839d40.jpeg"
+    },
+    {
       "titolo": "Celebrazioni filo al 12 Gennaio",
       "file": "avvisi/20261222-122050-c02363c4.jpeg"
     },
@@ -61,7 +65,8 @@
     },
     {
       "titolo": "Avvento 2026",
-      "file": "volantini/20261206-235312-c2cd31a9.jpeg"
+      "file": "volantini/20261206-235312-c2cd31a9.jpeg",
+      "data": "2026-12-26"
     },
     {
       "titolo": "Serate in ascolto della Parola di Dio",
